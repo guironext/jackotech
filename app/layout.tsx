@@ -15,9 +15,14 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "JackoTech - Solutions Numériques & Technologiques",
+  title: "JakoTech - Solutions Numériques & Technologiques",
   description:
     "Conception, développement et gestion de solutions numériques, digitalisation de services, plateformes de jeux en ligne, applications mobiles et conseil en stratégie digitale au Burkina Faso et à l'étranger.",
+  icons: {
+    icon: "/logo4.jpg",
+    shortcut: "/logo4.jpg",
+    apple: "/logo4.jpg",
+  },
 };
 
 export default function RootLayout({
