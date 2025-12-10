@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, startTransition } from "react";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -14,11 +14,24 @@ export default function Header() {
     // Load language preference from localStorage after mount to avoid hydration mismatch
     const savedLang = localStorage.getItem("language") as "fr" | "en" | null;
     if (savedLang && (savedLang === "fr" || savedLang === "en")) {
-      // Update language after initial render to prevent hydration mismatch
-      requestAnimationFrame(() => {
+      startTransition(() => {
         setCurrentLang(savedLang);
       });
     }
+
+    // Listen for language changes from other components
+    const handleStorageChange = () => {
+      const lang = localStorage.getItem("language") as "fr" | "en" | null;
+      if (lang && (lang === "fr" || lang === "en")) {
+        setCurrentLang(lang);
+      }
+    };
+    window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("languageChange", handleStorageChange);
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("languageChange", handleStorageChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -89,8 +102,8 @@ export default function Header() {
               isScrolled ? 'w-28 h-28 lg:w-36 lg:h-36' : 'w-32 h-32 lg:w-44 lg:h-44'
             }`}>
               <Image
-                src="/logo3.jpg"
-                alt="JackoTech Logo"
+                src="/logo4.jpg"
+                alt="JakoTech Logo"
                 fill
                 className="object-contain rounded-full transition-all duration-500 shadow-sm  relative z-10"
                 priority

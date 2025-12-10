@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, startTransition } from "react";
 
 const Hero = () => {
   const [currentLang, setCurrentLang] = useState<"fr" | "en">("fr");
@@ -70,10 +70,10 @@ const Hero = () => {
   ];
 
   useEffect(() => {
-    // Load language preference from localStorage
+    // Load language preference from localStorage after mount to avoid hydration mismatch
     const savedLang = localStorage.getItem("language") as "fr" | "en" | null;
     if (savedLang && (savedLang === "fr" || savedLang === "en")) {
-      requestAnimationFrame(() => {
+      startTransition(() => {
         setCurrentLang(savedLang);
       });
     }

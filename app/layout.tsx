@@ -29,6 +29,7 @@ export default function RootLayout({
     <html lang="fr">
       <body
         className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
+        suppressHydrationWarning
       >
         {children}
       </body>

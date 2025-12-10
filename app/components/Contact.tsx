@@ -25,7 +25,7 @@ export default function Contact() {
             Contactez-nous
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300">
-            Une question ? Un projet ? N'hésitez pas à nous contacter
+            Une question ? Un projet ? N&apos;hésitez pas à nous contacter
           </p>
         </div>
 
@@ -41,13 +41,42 @@ export default function Contact() {
                   <span className="text-2xl">📍</span>
                   <div>
                     <p className="font-medium text-gray-900 dark:text-white">
-                      Adresse
+                      Siège social
                     </p>
                     <p className="text-gray-600 dark:text-gray-300">
-                      Burkina Faso
+                      OUAGADOUGOU, Secteur 52, Parcelle 09,<br />
+                      Lot 15
                     </p>
                   </div>
                 </div>
+                
+                <div className="flex items-start space-x-3">
+                  <span className="text-2xl">📞</span>
+                  <div>
+                    <p className="font-medium text-gray-900 dark:text-white">
+                      Téléphone
+                    </p>
+                    <a
+                      href="tel:+22666495554"
+                      className="text-blue-600 dark:text-blue-400 hover:underline"
+                    >
+                      (+226) 66-49-55-54
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-3">
+                  <span className="text-2xl">📮</span>
+                  <div>
+                    <p className="font-medium text-gray-900 dark:text-white">
+                      Boîte Postale
+                    </p>
+                    <p className="text-gray-600 dark:text-gray-300">
+                      11 BP 1739 OUAGA CMS 11
+                    </p>
+                  </div>
+                </div>
+
                 <div className="flex items-start space-x-3">
                   <span className="text-2xl">📧</span>
                   <div>
@@ -55,29 +84,17 @@ export default function Contact() {
                       Email
                     </p>
                     <a
-                      href="mailto:contact@jackotech.bf"
+                      href="mailto:contact@djakotech.com"
                       className="text-blue-600 dark:text-blue-400 hover:underline"
                     >
-                      contact@jackotech.bf
+                      contact@djakotech.com
                     </a>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="bg-gray-50 dark:bg-gray-900 p-6 rounded-xl">
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
-                Nos domaines d'expertise
-              </h4>
-              <ul className="space-y-2 text-gray-600 dark:text-gray-300 text-sm">
-                <li>• Solutions numériques sur mesure</li>
-                <li>• Digitalisation de services</li>
-                <li>• Plateformes de jeux en ligne</li>
-                <li>• Applications mobiles</li>
-                <li>• Services USSD</li>
-                <li>• Conseil en stratégie digitale</li>
-              </ul>
-            </div>
+           
           </div>
 
           {/* Contact Form */}
@@ -154,4 +171,3 @@ export default function Contact() {
     </section>
   );
 }
-
